@@ -28,12 +28,12 @@ jobs:
       - name: Publicar el ZIP en main
         run: |
           set -euo pipefail
-          if git diff --quiet -- Nexo_Seller_update_v51.zip; then
-            echo "Sin cambios que publicar."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Nexo_Seller_update_v51.zip
+          if git diff --cached --quiet -- Nexo_Seller_update_v51.zip; then
+            echo "Sin cambios que publicar."
+            exit 0
+          fi
           git commit -m "Publicar ZIP v51 [skip ci]"
           git push
