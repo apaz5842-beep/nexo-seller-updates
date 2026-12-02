@@ -1,39 +1,173 @@
 name: Mirror update ZIP
 
+# Cada 6 horas lee el manifiesto oficial y publica la ultima version en el espejo.
+# Tambien se puede lanzar a mano desde Actions > Mirror update ZIP > Run workflow.
 on:
-  push:
-    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: mirror-update
+  cancel-in-progress: false
 
 jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descargar y verificar el ZIP oficial
+        with:
+          fetch-depth: 0
+
+      - name: Leer el manifiesto oficial
+        id: official
+        env:
+          OFFICIAL_FEED: https://nexo-seller-canal-de-actualizaciones-g4plxw.freebuff.site/latest.json
         run: |
           set -euo pipefail
-          if [ -f Nexo_Seller_update_v51.zip ]; then
-            echo "El ZIP ya esta en el repositorio."
-            exit 0
+          work="$RUNNER_TEMP/nexo-mirror"
+          mkdir -p "$work"
+          curl -fsSL --retry 3 --retry-delay 2 --max-time 60 \
+            "$OFFICIAL_FEED" -o "$work/official.json"
+          python3 - "$work" <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.parse
+          from pathlib import Path
+
+          work = Path(sys.argv[1])
+          feed = os.environ["OFFICIAL_FEED"]
+          data = json.loads((work / "official.json").read_text(encoding="utf-8"))
+          version = str(data.get("version") or "").strip().lower().lstrip("v")
+          if not version.isdigit():
+              raise SystemExit("El manifiesto oficial no trae una version numerica")
+          sha = str(data.get("sha256") or "").strip().lower()
+          if len(sha) != 64 or any(ch not in "0123456789abcdef" for ch in sha):
+              raise SystemExit("El manifiesto oficial no trae un SHA-256 valido")
+          raw_zip = str(data.get("zip_url") or "").strip()
+          if not raw_zip:
+              raise SystemExit("El manifiesto oficial no trae zip_url")
+          zip_url = urllib.parse.urljoin(feed, raw_zip)
+          if not zip_url.startswith("https://"):
+              raise SystemExit("La descarga oficial no es HTTPS")
+          outputs = {
+              "version": version,
+              "sha": sha,
+              "zip_url": zip_url,
+              "zip_name": f"Nexo_Seller_update_v{version}.zip",
+          }
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              for key, value in outputs.items():
+                  out.write(f"{key}={value}\n")
+          print("Version oficial:", version)
+          print("SHA-256:", sha)
+          print("ZIP:", zip_url)
+          PY
+
+      - name: Saltar si el espejo ya esta al dia
+        id: compare
+        env:
+          VERSION: ${{ steps.official.outputs.version }}
+        run: |
+          set -euo pipefail
+          current=0
+          if [ -f latest.json ]; then
+            current=$(python3 - <<'PY'
+          import json
+          from pathlib import Path
+          value = str(json.loads(Path("latest.json").read_text(encoding="utf-8")).get("version") or "0")
+          value = value.strip().lower().lstrip("v")
+          print(int(value) if value.isdigit() else 0)
+          PY
+          )
           fi
-          curl -fsSL --retry 3 --max-time 180 \
-            -o /tmp/update.zip \
-            "https://nexo-seller-canal-de-actualizaciones-g4plxw.freebuff.site/Nexo_Seller_update_v51.zip"
-          echo "c23812044e5cad64827108069d51dd868579aed5c7ad5aab77328d1369fbbcd0  /tmp/update.zip" | sha256sum -c -
-          cp /tmp/update.zip Nexo_Seller_update_v51.zip
+          if [ "$VERSION" -le "$current" ]; then
+            echo "El espejo ya esta en v$current; no hay nada que publicar."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Hay una version nueva: v$VERSION (espejo en v$current)."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Descargar y verificar el ZIP
+        if: steps.compare.outputs.skip != 'true'
+        env:
+          ZIP_URL: ${{ steps.official.outputs.zip_url }}
+          ZIP_NAME: ${{ steps.official.outputs.zip_name }}
+          SHA: ${{ steps.official.outputs.sha }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/nexo-mirror"
+          curl -fsSL --retry 3 --retry-delay 2 --max-time 180 \
+            "$ZIP_URL" -o "$work/$ZIP_NAME"
+          echo "$SHA  $work/$ZIP_NAME" | sha256sum -c -
+          unzip -t "$work/$ZIP_NAME" >/dev/null
+          unzip -Z1 "$work/$ZIP_NAME" | grep -q 'backend/app/__init__.py'
+          cp "$work/$ZIP_NAME" "$ZIP_NAME"
+          echo "ZIP verificado: $ZIP_NAME"
+
       - name: Publicar el ZIP en main
+        if: steps.compare.outputs.skip != 'true'
+        id: zipcommit
+        env:
+          VERSION: ${{ steps.official.outputs.version }}
+          ZIP_NAME: ${{ steps.official.outputs.zip_name }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Nexo_Seller_update_v51.zip
-          if git diff --cached --quiet -- Nexo_Seller_update_v51.zip; then
-            echo "Sin cambios que publicar."
+          git add "$ZIP_NAME"
+          if ! git diff --cached --quiet -- "$ZIP_NAME"; then
+            git commit -m "Publicar ZIP v$VERSION [skip ci]"
+            git push
+          else
+            echo "El ZIP no cambio; se reutiliza el commit actual."
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Actualizar latest.json con una URL inmutable
+        if: steps.compare.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.official.outputs.version }}
+          SHA: ${{ steps.official.outputs.sha }}
+          ZIP_NAME: ${{ steps.official.outputs.zip_name }}
+          ZIP_COMMIT: ${{ steps.zipcommit.outputs.sha }}
+          OFFICIAL_JSON: ${{ runner.temp }}/nexo-mirror/official.json
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          official = json.loads(Path(os.environ["OFFICIAL_JSON"]).read_text(encoding="utf-8"))
+          version = os.environ["VERSION"]
+          sha = os.environ["SHA"]
+          zip_name = os.environ["ZIP_NAME"]
+          commit = os.environ["ZIP_COMMIT"]
+          repository = os.environ["GITHUB_REPOSITORY"]
+          manifest = {
+              "version": version,
+              "zip_url": f"https://raw.githubusercontent.com/{repository}/{commit}/{zip_name}",
+              "sha256": sha,
+              "notes": str(official.get("notes") or "")[:2000],
+              "published_at": str(official.get("published_at") or ""),
+          }
+          Path("latest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          print("Manifiesto actualizado a v", version)
+          print("ZIP inmutable:", manifest["zip_url"])
+          PY
+          git add latest.json
+          if git diff --cached --quiet -- latest.json; then
+            echo "El manifiesto no cambio."
             exit 0
           fi
-          git commit -m "Publicar ZIP v51 [skip ci]"
+          git commit -m "Actualizar manifiesto a v$VERSION [skip ci]"
           git push
