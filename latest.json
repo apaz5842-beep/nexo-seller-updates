@@ -1,0 +1,7 @@
+{
+  "version": "51",
+  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/main/Nexo_Seller_update_v51.zip",
+  "sha256": "c23812044e5cad64827108069d51dd868579aed5c7ad5aab77328d1369fbbcd0",
+  "notes": "v51 (0.8.1): listados de tareas y auditoria con columnas explicitas; recuperacion de arrendamientos e interrumpidas sin columnas de mas y version de esquema cacheada; PRAGMA mmap_size configurable (NEXO_MMAP_MB); indices de consumo, reservas y snapshots; gasto diario de tokens cacheado; busqueda de documentos con FTS5; cola de tareas con columnas minimas y latido cada 30 s; un solo vigia de cancelacion compartido; bucle de copias programado por fecha y despertado al guardar ajustes; GET /api/chains acepta limit (1-100) y deja de recorrer todo el historico. Sin migraciones nuevas respecto a la v50; no toca data/ ni .env. El OCR sigue fuera de alcance.",
+  "published_at": "2026-12-02T10:16:00Z"
+}
