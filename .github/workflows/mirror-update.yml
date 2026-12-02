@@ -1,0 +1,39 @@
+name: Mirror update ZIP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar y verificar el ZIP oficial
+        run: |
+          set -euo pipefail
+          if [ -f Nexo_Seller_update_v51.zip ]; then
+            echo "El ZIP ya esta en el repositorio."
+            exit 0
+          fi
+          curl -fsSL --retry 3 --max-time 180 \
+            -o /tmp/update.zip \
+            "https://nexo-seller-canal-de-actualizaciones-g4plxw.freebuff.site/Nexo_Seller_update_v51.zip"
+          echo "c23812044e5cad64827108069d51dd868579aed5c7ad5aab77328d1369fbbcd0  /tmp/update.zip" | sha256sum -c -
+          cp /tmp/update.zip Nexo_Seller_update_v51.zip
+      - name: Publicar el ZIP en main
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- Nexo_Seller_update_v51.zip; then
+            echo "Sin cambios que publicar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Nexo_Seller_update_v51.zip
+          git commit -m "Publicar ZIP v51 [skip ci]"
+          git push
