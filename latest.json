@@ -1,7 +1,7 @@
 {
-  "version": "52",
-  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/40288bead776a6105f8c12cfe05352ec7798bda3/Nexo_Seller_update_v52.zip",
-  "sha256": "d0a23b1dca1b5ba4bffa287b83f63ec52261d92ba6d93298bb084d43ba438abb",
-  "notes": "v52 (0.8.2): el actualizador valida TLS contra el llavero del Mac (truststore) ademas de certifi, sin desactivar la verificacion; curl queda como reintento. Respaldo de busqueda simplificado: una sola escritura del registro de herramientas, tope comprobado antes de ejecutar y un solo aviso. Una sola autorizacion de reenvio (cloud_ai_fallback_enabled). Un HTTP 200 vacio deja la reserva incierta y no se reenvia a otro proveedor, tampoco tras 404. Regresion del 200 vacio con el adaptador real. Sin migraciones nuevas; no toca data/, .env ni el entorno de Python.",
-  "published_at": "2026-12-03T10:17:32Z"
+  "version": "58",
+  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/a229d75964bda10b23fee8265166f18c6ad4a62d/Nexo_Seller_update_v58.zip",
+  "sha256": "8ebc772bd40ed2650cdc05ca3b0432fb42ee214b267920e1cedb3aef22b759d1",
+  "notes": "v58 (0.8.8): Cuentas conectadas. Guarda tu cuenta de Alibaba cifrada en el Mac, abre la ventana para entrar (captcha manual) y busca anuncios desde /cuentas o con la herramienta alibaba.search: titulo, URL, precio orientativo y MOQ, solo lectura. Inventario FBA leido de Seller Central con tu sesion de Amazon (amazon.fba y boton en /cuentas), sin SP-API. Acceso libre de los agentes a las cuentas conectadas: amazon.read, amazon.page, amazon.fba, alibaba.search y seller.history sin pedir permiso por herramienta. Sin compras, pagos, publicaciones ni mensajes. Incluye v57 y v56.",
+  "published_at": "2026-12-04T12:50:03Z"
 }
