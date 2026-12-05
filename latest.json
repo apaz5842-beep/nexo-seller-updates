@@ -1,7 +1,7 @@
 {
-  "version": "61",
-  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/2b5422e3ee211eb1523cab846c71c44b5d8d52ed/Nexo_Seller_update_v61.zip",
-  "sha256": "7f0bfa2a51f57bb6ceb66746c807648158e79a032343960881f24e71ffa45692",
-  "notes": "v61 (0.9.1): Nexo Seller estrena servidor MCP para ChatGPT en /mcp/<token> (Streamable HTTP, JSON-RPC 2.0) con enlace revocable desde Ajustes. Seis lecturas (estado, cuentas, stock FBA, tareas, tesorería y alertas) y dos acciones locales: «pedir» crea expediente y tarea de coordinación igual que «Pedir algo», y «marcar alerta» cambia solo la bandeja. Nada compra, publica en Amazon, envía mensajes ni gasta; las propuestas siguen pendientes de aprobación en el panel. Incluye el script scripts/acceso_chatgpt.sh, que levanta el túnel HTTPS y muestra la URL completa. ChatGPT Plus puede limitarse a lectura; las acciones pueden requerir confirmación o un plan Business/Enterprise. La conexión real con ChatGPT no se ha probado desde esta entrega. Incluye v60 y anteriores.",
-  "published_at": "2026-12-04T23:09:04Z"
+  "version": "64",
+  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/5e97c3f3d95ea1c4e299bf207a91e32f1caa3d3e/Nexo_Seller_update_v64.zip",
+  "sha256": "b02517a310fc1ef841b65c46adce86d9999c4fc894a6701b20fbeee611a1a4ea",
+  "notes": "v64 (0.9.4): el panel deja de quedarse en blanco cuando falla una pantalla (límite de error con reintento) y muestra indicador de carga global y estados de carga, error y vacío en Economía, Rentabilidad y Datos de Amazon; los errores técnicos se explican en español. Accesibilidad: enlace Saltar al contenido, foco y título al cambiar de ruta, menú con aria-expanded/aria-controls y Escape, 49 tablas con cabeceras scope y nombre accesible, filas de Tareas con Enter y Espacio. Móvil: cortes a 760 y 520 px, tablas sin ancho mínimo y zonas de 44 px. PWA: página offline propia y service worker v2 con precarga y aviso de actualización. Un fallo al actualizar deja recibo visible en Ajustes. Pruebas: 8 del panel (node --test) y 12 nuevas del backend; suite 573/573 en dos tandas. Sin revisión visual ni medición de rendimiento; sin comprobar en vivo Amazon, Ads ni Alibaba. Manifiesto sin firma.",
+  "published_at": "2026-12-05T13:49:20Z"
 }
