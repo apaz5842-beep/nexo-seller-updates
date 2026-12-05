@@ -1,7 +1,7 @@
 {
-  "version": "58",
-  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/a229d75964bda10b23fee8265166f18c6ad4a62d/Nexo_Seller_update_v58.zip",
-  "sha256": "8ebc772bd40ed2650cdc05ca3b0432fb42ee214b267920e1cedb3aef22b759d1",
-  "notes": "v58 (0.8.8): Cuentas conectadas. Guarda tu cuenta de Alibaba cifrada en el Mac, abre la ventana para entrar (captcha manual) y busca anuncios desde /cuentas o con la herramienta alibaba.search: titulo, URL, precio orientativo y MOQ, solo lectura. Inventario FBA leido de Seller Central con tu sesion de Amazon (amazon.fba y boton en /cuentas), sin SP-API. Acceso libre de los agentes a las cuentas conectadas: amazon.read, amazon.page, amazon.fba, alibaba.search y seller.history sin pedir permiso por herramienta. Sin compras, pagos, publicaciones ni mensajes. Incluye v57 y v56.",
-  "published_at": "2026-12-04T12:50:03Z"
+  "version": "61",
+  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/2b5422e3ee211eb1523cab846c71c44b5d8d52ed/Nexo_Seller_update_v61.zip",
+  "sha256": "7f0bfa2a51f57bb6ceb66746c807648158e79a032343960881f24e71ffa45692",
+  "notes": "v61 (0.9.1): Nexo Seller estrena servidor MCP para ChatGPT en /mcp/<token> (Streamable HTTP, JSON-RPC 2.0) con enlace revocable desde Ajustes. Seis lecturas (estado, cuentas, stock FBA, tareas, tesorería y alertas) y dos acciones locales: «pedir» crea expediente y tarea de coordinación igual que «Pedir algo», y «marcar alerta» cambia solo la bandeja. Nada compra, publica en Amazon, envía mensajes ni gasta; las propuestas siguen pendientes de aprobación en el panel. Incluye el script scripts/acceso_chatgpt.sh, que levanta el túnel HTTPS y muestra la URL completa. ChatGPT Plus puede limitarse a lectura; las acciones pueden requerir confirmación o un plan Business/Enterprise. La conexión real con ChatGPT no se ha probado desde esta entrega. Incluye v60 y anteriores.",
+  "published_at": "2026-12-04T23:09:04Z"
 }
