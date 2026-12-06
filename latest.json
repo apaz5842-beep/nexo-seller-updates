@@ -1,7 +1,7 @@
 {
-  "version": "64",
-  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/5e97c3f3d95ea1c4e299bf207a91e32f1caa3d3e/Nexo_Seller_update_v64.zip",
-  "sha256": "b02517a310fc1ef841b65c46adce86d9999c4fc894a6701b20fbeee611a1a4ea",
-  "notes": "v64 (0.9.4): el panel deja de quedarse en blanco cuando falla una pantalla (límite de error con reintento) y muestra indicador de carga global y estados de carga, error y vacío en Economía, Rentabilidad y Datos de Amazon; los errores técnicos se explican en español. Accesibilidad: enlace Saltar al contenido, foco y título al cambiar de ruta, menú con aria-expanded/aria-controls y Escape, 49 tablas con cabeceras scope y nombre accesible, filas de Tareas con Enter y Espacio. Móvil: cortes a 760 y 520 px, tablas sin ancho mínimo y zonas de 44 px. PWA: página offline propia y service worker v2 con precarga y aviso de actualización. Un fallo al actualizar deja recibo visible en Ajustes. Pruebas: 8 del panel (node --test) y 12 nuevas del backend; suite 573/573 en dos tandas. Sin revisión visual ni medición de rendimiento; sin comprobar en vivo Amazon, Ads ni Alibaba. Manifiesto sin firma.",
-  "published_at": "2026-12-05T13:49:20Z"
+  "version": "65",
+  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/de7868d43536721841a8cbacb11845e0d1bfc84f/Nexo_Seller_update_v65.zip",
+  "sha256": "a5d758a7b554d2f9bb8643ee81da9014856c8db80ef98e7323c6b6c616418475",
+  "notes": "v65 (0.9.5): la comprobación de Amazon SP-API ya muestra su resultado dentro de la tarjeta de Ajustes y de cada conector, con el motivo y la hora; si el último intento falló, queda escrito cuándo y por qué, y la cuenta deja de aparecer como conectada hasta que una comprobación vuelva a funcionar. Nuevas rutinas automáticas locales (resumen diario 08:00, salud del sistema y copias 07:30, vigía operativo cada 30 min) que corren sin IA ni servicios externos, dejan resultado verificable y alertas sin duplicados. El estado de la IA exige clave del proveedor activo: borrarla apaga la IA y el chat ya no promete una ejecución sin clave. Pruebas: 36 en el lote afectado (SP-API, rutinas, estado de la IA y MCP) en verde y build del panel correcto. Amazon solo probado con un simulador local, sin credenciales reales; sin revisión visual nueva. Manifiesto sin firma Ed25519.",
+  "published_at": "2026-12-05T23:08:13Z"
 }
