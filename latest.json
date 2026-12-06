@@ -1,7 +1,7 @@
 {
-  "version": "65",
-  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/de7868d43536721841a8cbacb11845e0d1bfc84f/Nexo_Seller_update_v65.zip",
-  "sha256": "a5d758a7b554d2f9bb8643ee81da9014856c8db80ef98e7323c6b6c616418475",
-  "notes": "v65 (0.9.5): la comprobación de Amazon SP-API ya muestra su resultado dentro de la tarjeta de Ajustes y de cada conector, con el motivo y la hora; si el último intento falló, queda escrito cuándo y por qué, y la cuenta deja de aparecer como conectada hasta que una comprobación vuelva a funcionar. Nuevas rutinas automáticas locales (resumen diario 08:00, salud del sistema y copias 07:30, vigía operativo cada 30 min) que corren sin IA ni servicios externos, dejan resultado verificable y alertas sin duplicados. El estado de la IA exige clave del proveedor activo: borrarla apaga la IA y el chat ya no promete una ejecución sin clave. Pruebas: 36 en el lote afectado (SP-API, rutinas, estado de la IA y MCP) en verde y build del panel correcto. Amazon solo probado con un simulador local, sin credenciales reales; sin revisión visual nueva. Manifiesto sin firma Ed25519.",
-  "published_at": "2026-12-05T23:08:13Z"
+  "version": "68",
+  "zip_url": "https://raw.githubusercontent.com/apaz5842-beep/nexo-seller-updates/810c8cf7267038aa84f605cd71667df96908a17b/Nexo_Seller_update_v68.zip",
+  "sha256": "9d92514a64d7c2434e0623658dad76f6468d1e6c7c5b69d50d5900397585b220",
+  "notes": "v68 (0.9.8): arreglo del acceso a Alibaba en Conectores. La tarjeta ya abre la ventana de Alibaba con «Abrir ventana de Alibaba» (mismo endpoint que Cuentas, /api/alibaba/session/open), dice que la sesion se inicia dentro de esa ventana y que hasta entonces «Comprobar sesion» no puede confirmarla, y solo avisa de que falta el navegador controlado cuando Playwright no esta instalado en backend/.venv. ./scripts/install_amazon_browser.sh comprueba al final que Playwright quedo instalado y explica como abrir la ventana de Amazon y la de Alibaba. No cambia ningun almacen: el acceso sigue cifrado en data/secrets/alibaba_account.json y no se devuelve al navegador. Comprobado: typecheck y build del panel correctos y 27 pruebas en verde. No se ha probado contra Alibaba real ni en el Mac del propietario: el navegador hay que instalarlo alli una vez. Manifiesto sin firma Ed25519.",
+  "published_at": "2026-12-06T12:16:30Z"
 }
